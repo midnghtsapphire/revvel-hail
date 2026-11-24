@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Step 1 — Real Topography Foundation (Copernicus)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1rem; background: #0c0c0b; color: #f3f1ea; }
+  #grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; width: 100%; max-width: 700px; height: 420px; margin: 1rem 0; }
+  .cell { background: #1a1a1a; display: flex; align-items: center; justify-content: center; font-size: 9px; cursor: pointer; border-radius: 2px; }
+  .cell:hover { outline: 1px solid #d5d9de; }
+  #info, #status { margin: 0.5rem 0; }
+  button { background: #d5d9de; color: #0c0c0b; border: none; padding: 0.5rem 1rem; cursor: pointer; border-radius: 4px; }
+  button:disabled { opacity: 0.5; }
+</style>
+</head>
+<body>
+<h1>Step 1: Streamed Topography Foundation</h1>
+<p>Real public elevation data only. Source: elevation-api.eu (Copernicus GLO-30). Location: Colorado Front Range patch near 40.1°N, 105.1°W. No synthetic values.</p>
+<button id="load">Load real elevations for 10×10 grid</button>
+<div id="status">Ready. Click to fetch real data.</div>
+<div id="grid"></div>
+<div id="info">Select a cell after load.</div>
+<script>
+const grid = document.getElementById('grid');
+const info = document.getElementById('info');
+const status = document.getElementById('status');
+const btn = document.getElementById('load');
+const baseLat = 40.1;
+const baseLon = -105.1;
+const step = 0.005;
+const elevations = Array(100).fill(null);
+
+async function fetchElevation(lat, lon) {
+  const url = `https://www.elevation-api.eu/v1/elevation/${lat}/${lon}?json`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(res.status);
+  const data = await res.json();
+  return data.elevation;
+}
+
+btn.onclick = async () => {
+  btn.disabled = true;
+  status.textContent = 'Fetching real Copernicus elevations...';
+  let loaded = 0;
+  for (let r = 0; r < 10; r++) {
+    for (let c = 0; c < 10; c++) {
+      const lat = baseLat + r * step;
+      const lon = baseLon + c * step;
+      try {
+        const e = await fetchElevation(lat, lon);
+        elevations[r * 10 + c] = e;
+        loaded++;
+        status.textContent = `Loaded ${loaded}/100 real points.`;
+      } catch (err) {
+        elevations[r * 10 + c] = null;
+      }
+      await new Promise(res => setTimeout(res, 120));
+    }
+  }
+  render();
+  status.textContent = `Done. ${loaded} real elevations loaded from public Copernicus source.`;
+  btn.disabled = false;
+};
+
+function render() {
+  grid.innerHTML = '';
+  const valid = elevations.filter(e => e !== null);
+  const min = Math.min(...valid);
+  const max = Math.max(...valid);
+  elevations.forEach((e, i) => {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    if (e === null) {
+      cell.textContent = '–';
+      cell.style.background = '#333';
+    } else {
+      const t = (e - min) / (max - min || 1);
+      const g = Math.round(30 + t * 80);
+      cell.style.background = `rgb(${g}, ${g + 20}, ${g + 10})`;
+      cell.textContent = Math.round(e);
+      cell.onclick = () => {
+        const r = Math.floor(i / 10);
+        const c = i % 10;
+        const lat = baseLat + r * step;
+        const lon = baseLon + c * step;
+        info.textContent = `Cell ${i}: real elevation ${e.toFixed(1)} m at ${lat.toFixed(4)}°N, ${lon.toFixed(4)}°W. Navigable.`;
+      };
+    }
+    grid.appendChild(cell);
+  });
+}
+</script>
+</body>
+</html>
