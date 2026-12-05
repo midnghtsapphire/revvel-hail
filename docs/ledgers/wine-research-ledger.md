@@ -159,3 +159,10 @@ Pylos: Wine Magazine (Rooms 104-105) ~48 sealings (Wr 1358-1361 VIN + e-ti-wa-/m
 - Status: ok (partial soft-fails only). Known non-fatal: scrape_tut_griffith.py and/or load_wine_jars_speak.py: duplicate column name: verification_status on schema.sql re-apply (|| true in run.sh). No newer scrapers beyond run.sh (only unused helper: dbutil.py).
 - Note: no new artifact records. Gap: no daily ledger entries for 2026-11-25, 2026-11-29, or 2026-11-30. Previous DB copies `artifacts.prev-2026-11-25.sqlite`, `artifacts.prev-2026-11-29.sqlite`, and `artifacts.prev-2026-11-30.sqlite` exist on the box and have the same counts (503 artifacts, 28 wine_facts, 6675 source_files; verified 52 / partial 438 / unverified 13). Full run reports for those three dates were not kept, so entries were not invented.
 - DB: `/home/box/wine-research/artifacts.sqlite`
+
+## 2026-12-05 (America/Denver): Linear A wine detail location
+
+- From 2026-12-05, detailed Linear A wine records live in the private `midnghtsapphire/linear-a` repository under `data/derived/wine/`.
+- New Linear A detail lines will not be added to this public ledger.
+- Earlier entries in this file are left as they were (append-only; nothing was removed or rewritten).
+- Decision: Proofy, on Audrey's instruction, 2026-12-05.
