@@ -159,3 +159,13 @@ Pylos: Wine Magazine (Rooms 104-105) ~48 sealings (Wr 1358-1361 VIN + e-ti-wa-/m
 - Status: ok (partial soft-fails only). Known non-fatal: scrape_tut_griffith.py and/or load_wine_jars_speak.py: duplicate column name: verification_status on schema.sql re-apply (|| true in run.sh). No newer scrapers beyond run.sh (only unused helper: dbutil.py).
 - Note: no new artifact records. Gap: no daily ledger entries for 2026-11-25, 2026-11-29, or 2026-11-30. Previous DB copies `artifacts.prev-2026-11-25.sqlite`, `artifacts.prev-2026-11-29.sqlite`, and `artifacts.prev-2026-11-30.sqlite` exist on the box and have the same counts (503 artifacts, 28 wine_facts, 6675 source_files; verified 52 / partial 438 / unverified 13). Full run reports for those three dates were not kept, so entries were not invented.
 - DB: `/home/box/wine-research/artifacts.sqlite`
+
+## 2026-12-05 ~02:55 MST (America/Denver): Daily wine artifact scrape
+- `/home/box` was below the free-space threshold (0 bytes available), so `./run.sh` used work root `/tmp/wine-research-run` (no `--refresh`; no deletes). Exit 0. Snapshot note: artifacts.prev-2026-12-05.sqlite.
+- Linear A source check: local cache sha256 `9a14cc300201ac8ed07563c09b92142ab59de91a74e646b2e743ca6aeb695f5e` (1609512 bytes). Matches docs/POINTER_MANIFEST.tsv in midnghtsapphire/linear-a. Remote midnghtsapphire/linear-a-sources `from-linear-a/src/grammar/lineara.xyz/LinearAInscriptions.js` sha256 `9a14cc300201ac8ed07563c09b92142ab59de91a74e646b2e743ca6aeb695f5e` (1609512 bytes) matches the local cache. Unauthenticated --refresh via raw.githubusercontent.com was not used; cache was not overwritten.
+- Before → after: amarna 201→201, egypt_tut 34→34, linear_a 103→103, linear_b 67→67, malqata 98→98; total 503→503 (Δ0). wine_facts 28→28 (Δ0). source_files 6675→6675 (Δ0).
+- Verification: verified 52 / partial 438 / unverified 13 (unchanged).
+- Status: ok (partial soft-fails only); operational disk-full. Known non-fatal: scrape_tut_griffith.py and/or load_wine_jars_speak.py: duplicate column name: verification_status on schema.sql re-apply (|| true in run.sh). No newer scrapers beyond run.sh (only unused helper: dbutil.py).
+- Note: no new artifact records.
+- DB: `/home/box/wine-research/artifacts.sqlite`
+
