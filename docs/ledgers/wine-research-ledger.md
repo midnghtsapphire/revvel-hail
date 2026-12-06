@@ -160,6 +160,12 @@ Pylos: Wine Magazine (Rooms 104-105) ~48 sealings (Wr 1358-1361 VIN + e-ti-wa-/m
 - Note: no new artifact records. Gap: no daily ledger entries for 2026-11-25, 2026-11-29, or 2026-11-30. Previous DB copies `artifacts.prev-2026-11-25.sqlite`, `artifacts.prev-2026-11-29.sqlite`, and `artifacts.prev-2026-11-30.sqlite` exist on the box and have the same counts (503 artifacts, 28 wine_facts, 6675 source_files; verified 52 / partial 438 / unverified 13). Full run reports for those three dates were not kept, so entries were not invented.
 - DB: `/home/box/wine-research/artifacts.sqlite`
 
+## 2026-12-05 (America/Denver): Linear A wine detail location
+
+- From 2026-12-05, detailed Linear A wine records live in the private `midnghtsapphire/linear-a` repository under `data/derived/wine/`.
+- New Linear A detail lines will not be added to this public ledger.
+- Earlier entries in this file are left as they were (append-only; nothing was removed or rewritten).
+- Decision: Proofy, on Audrey's instruction, 2026-12-05.
 ## 2026-12-02 ~02:59 MST (America/Denver): Daily wine artifact scrape
 - Ran `/home/box/wine-research/./run.sh` (no `--refresh`; cached/live sources; no deletes). Exit 0. Previous DB copy kept as `artifacts.prev-2026-12-02.sqlite`.
 - Linear A source check: local cache sha256 `9a14cc300201ac8ed07563c09b92142ab59de91a74e646b2e743ca6aeb695f5e` (1609512 bytes), recorded in routine state after that run. This entry is backfilled from `run.log` (RUN START/END Wed Dec  2 02:59:58-03:00:03 MST 2026, EXIT:0) and routine state; the same-day ledger commit was not completed at the time.
