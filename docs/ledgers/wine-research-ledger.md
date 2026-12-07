@@ -184,3 +184,9 @@ Pylos: Wine Magazine (Rooms 104-105) ~48 sealings (Wr 1358-1361 VIN + e-ti-wa-/m
 - Note: no new artifact records. Gap: no completed on-box scrape or ledger entry for 2026-12-03 (truncated prev copy only; run.sh did not finish). The 2026-12-02 scrape completed (see previous entry) but had not been ledgred until this commit.
 - DB: `/home/box/wine-research/artifacts.sqlite` (unchanged; scratch run DB at `/tmp/wine-research-run/artifacts.sqlite`)
 
+## 2026-12-06 daily scrape (WineResearchAgent)
+- Ran ~/wine-research/run.sh on box; completed exit 0. No newer scrapers beyond run.sh.
+- Before → after: amarna 201→201, egypt_tut 34→34, linear_a 103→103, linear_b 67→67, malqata 98→98; total 503→503 (Δ0). wine_facts 28→28. source_files 6675→6675.
+- Verification: verified 52 / partial 438 / unverified 13 (unchanged).
+- Status: ok. No new records. Snapshot taken as on-box artifacts.prev-2026-12-06.sqlite (nothing deleted).
+- DB: /home/box/wine-research/artifacts.sqlite
