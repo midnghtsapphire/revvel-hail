@@ -223,3 +223,9 @@ Pylos: Wine Magazine (Rooms 104-105) ~48 sealings (Wr 1358-1361 VIN + e-ti-wa-/m
 - Delta: no new artifact rows.
 - Notes: scrape_tut_griffith.py and load_wine_jars_speak.py soft-fail status unchanged. GORILA printed pages still GAP. Linear A details are kept out of this public ledger.
 - DB path: /home/box/wine-research/artifacts.sqlite
+
+
+## 2026-12-16 daily scrape (automated)
+- Ran ~/wine-research/run.sh, exit 0. Counts unchanged: 503 artifacts (amarna 201, egypt_tut 34, linear_a 103, linear_b 67, malqata 98), 28 wine facts, source files 6676. New records: 0.
+- Verification: verified 52, partial 438, unverified 13. Gaps: GORILA printed pages not stored; 2 of 100 Met Malqata search hits not loaded.
+- Linear A details are kept in the private linear-a repo, not in this ledger.
