@@ -229,3 +229,11 @@ Pylos: Wine Magazine (Rooms 104-105) ~48 sealings (Wr 1358-1361 VIN + e-ti-wa-/m
 - Delta: no new artifact rows.
 - Notes: run completed with exit 0. Linear A details are kept out of this public ledger.
 - DB path: /home/box/wine-research/artifacts.sqlite
+
+## 2026-12-18 (America/Denver): Daily wine artifact scrape
+- Ran ~/wine-research/./run.sh (cached sources; no deletes). Exit 0. No newer scrapers beyond the existing set.
+- Before → after: amarna 201→201, egypt_tut 34→34, linear_a 103→103, linear_b 67→67, malqata 98→98; total 503→503 (Δ0). wine_facts 28→28; source_files 6676→6676.
+- Delta: no new artifact rows.
+- Verification: verified 52 / partial 438 / unverified 13 (unchanged).
+- Notes: scrape_tut_griffith.py and load_wine_jars_speak.py still soft-fail on duplicate column verification_status, so Egyptian (Tutankhamun, Amarna) sources were not re-scraped this run; existing rows retained. GORILA printed pages still GAP. Linear A details are kept out of this public ledger.
+- DB path: /home/box/wine-research/artifacts.sqlite
