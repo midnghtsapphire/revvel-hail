@@ -274,3 +274,14 @@ Pylos: Wine Magazine (Rooms 104-105) ~48 sealings (Wr 1358-1361 VIN + e-ti-wa-/m
 - Notes: known gap unchanged: scrape_tut_griffith.py and load_wine_jars_speak.py still soft-fail inside run.sh on duplicate column verification_status. Both Egyptian scrapers were then run on a scratch copy of the DB from add-only copies (safe schema init; DELETE removed; existing rows left unchanged), exit 0 each: 32 Tutankhamun Griffith pages and 26 Tutankhamun + 201 Amarna thesis catalogue entries processed, all already present, so no new Egyptian rows. verify.py re-run afterwards, exit 0. GORILA printed pages still GAP.
 - Disk: /home/box 100% full (0 bytes free); pre-run snapshot kept as /tmp/wine-routine-2026-12-22/artifacts.prev-2026-12-22.sqlite; pre-run artifact ids recorded as /tmp/wine-routine-2026-12-22/ids-before-2026-12-22.json (the in-place copies in ~/wine-research could not be written). Nothing deleted. Linear A details are kept out of this public ledger.
 - DB path: /home/box/wine-research/artifacts.sqlite
+
+## 2026-12-25 (America/Denver): Daily wine artifact scrape
+- Ran ~/wine-research/./run.sh on a copy under /tmp (cached sources; no --refresh; no deletes), because /home/box is 100% full and could not be written. Exit 0. No newer scrapers beyond the existing set (none in ~/wine-research; the midnghtsapphire/wine-research-agent repo on GitHub holds no scraper scripts, last commit 2026-12-22).
+- Before → after: amarna 201→201, egypt_tut 34→34, linear_a 103→103, linear_b 67→67, malqata 98→98; total 503→503 (Δ0). wine_facts 28→28; source_files 6676→6676.
+- Delta: no new artifact rows.
+- Verification: verified 52 / partial 438 / unverified 13 (unchanged).
+- Citations/dedup: all 503 rows have a source citation and URL; no duplicate artifact ids; no rows lost.
+- Notes: known gap unchanged: scrape_tut_griffith.py and load_wine_jars_speak.py still soft-fail inside run.sh on duplicate column verification_status. Both Egyptian scrapers were then run on a scratch copy of the DB from add-only copies (safe schema init; DELETE removed; existing rows left unchanged), exit 0 each: 32 Tutankhamun Griffith pages and 26 Tutankhamun + 201 Amarna thesis catalogue entries processed, all already present, so no new Egyptian rows. verify.py re-run afterwards, exit 0. GORILA printed pages still GAP.
+- Gap: there are no ledger entries for 2026-12-23 or 2026-12-24 (last entry on main is 2026-12-22, commit c8f8b9f7); those days have no kept ledger entry.
+- Disk: /home/box 100% full (0 bytes free); a snapshot write to ~/wine-research failed with no space left (0-byte artifacts.prev-2026-12-25.sqlite left in place); pre-run snapshot kept as /tmp/wine-routine-2026-12-25/artifacts.prev-2026-12-25.sqlite; pre-run artifact ids recorded as /tmp/wine-routine-2026-12-25/ids-before-2026-12-25.json. Canonical DB not modified. Nothing deleted. Linear A details are kept out of this public ledger.
+- DB path: /home/box/wine-research/artifacts.sqlite
