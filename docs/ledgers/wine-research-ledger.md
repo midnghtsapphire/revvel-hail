@@ -356,3 +356,14 @@ Pylos: Wine Magazine (Rooms 104-105) ~48 sealings (Wr 1358-1361 VIN + e-ti-wa-/m
 - Gap: there are still no ledger entries for 2026-12-23 or 2026-12-24; no entries were backfilled.
 - Disk: pre-run snapshot kept as /workspace/wine-routine-2027-01-01/artifacts.prev-2027-01-01.sqlite; pre-run artifact ids recorded as /workspace/wine-routine-2027-01-01/ids-before-2027-01-01.json. Canonical DB sha256 unchanged (8cd218177fb9d0fc49064f023e677920d8550f2ab57294bc981e59f78fdcde2a). Nothing deleted. Linear A details are kept out of this public ledger.
 - DB path: /home/box/wine-research/artifacts.sqlite
+
+## 2027-01-02 (America/Denver): Daily wine artifact scrape
+- Ran ~/wine-research/./run.sh on a copy under /workspace/wine-routine-2027-01-02/run (cached sources; no --refresh; no deletes). Exit 0. /home/box has about 14G free. No newer scrapers found in ~/wine-research or midnghtsapphire/wine-research-agent.
+- Before → after: amarna 201→201, egypt_tut 34→34, linear_a 103→103, linear_b 67→67, malqata 98→98; total 503→503 (Δ0). wine_facts 28→28; source_files 6676→6676.
+- Delta: no new artifact rows. Other DB copies checked: no legitimate missing records. The 45 extra Linear B ids in /workspace/wine-research/artifacts.prev-1037.sqlite are known duplicates and were left unchanged.
+- Verification: verified 52 / partial 438 / unverified 13 (unchanged).
+- Citations/dedup: all 503 rows have a source citation and URL; no duplicate artifact ids; no rows lost; integrity ok.
+- Notes: scrape_tut_griffith.py and load_wine_jars_speak.py again soft-failed inside run.sh on duplicate column verification_status. Reruns from add-only copies on a scratch copy: Griffith exit 0 (32 Tutankhamun Griffith pages processed); Wine Jars Speak exit 0 (26 Tutankhamun + 201 Amarna thesis catalogue entries processed); verify.py exit 0. No new Egyptian rows.
+- Gap: there are still no ledger entries for 2026-12-23 or 2026-12-24; no entries were backfilled.
+- Disk: pre-run snapshot /workspace/wine-routine-2027-01-02/artifacts.prev-2027-01-02.sqlite; pre-run ids /workspace/wine-routine-2027-01-02/ids-before-2027-01-02.json. Canonical DB sha256 unchanged (8cd218177fb9d0fc49064f023e677920d8550f2ab57294bc981e59f78fdcde2a). ~/wine-research file manifest unchanged. Nothing deleted.
+- DB path: /home/box/wine-research/artifacts.sqlite
